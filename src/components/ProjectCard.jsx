@@ -6,18 +6,22 @@ const ASSEMBLR_ALLOW =
   'camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen'
 
 function ClickToPlayOverlay({ title, thumbnail, onPlay, dark = false }) {
+  const [imgFailed, setImgFailed] = useState(false)
+  const showThumbnail = thumbnail && !imgFailed
+
   return (
     <div
       className="w-full h-full flex flex-col items-center justify-center rounded-2xl cursor-pointer select-none relative overflow-hidden"
       onClick={onPlay}
     >
-      {thumbnail ? (
+      {showThumbnail ? (
         <>
           <img
             src={thumbnail}
             alt={title}
             className="absolute inset-0 w-full h-full object-cover"
             draggable={false}
+            onError={() => setImgFailed(true)}
           />
           <div className="absolute inset-0 bg-black/40" />
         </>
@@ -55,6 +59,7 @@ function EmbedBlock({ project, embedHeight }) {
                 src={video.embed}
                 width="100%"
                 height="100%"
+                loading="lazy"
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
                 title={video.title || `${title} ${i + 1}`}
@@ -63,6 +68,17 @@ function EmbedBlock({ project, embedHeight }) {
             </div>
             {video.title && (
               <figcaption className="mt-2 text-xs text-neutral-500 leading-snug">{video.title}</figcaption>
+            )}
+            {video.embed?.includes('drive.google.com') && (
+              <a
+                href={video.embed.replace('/preview', '/view')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={e => e.stopPropagation()}
+                className="mt-2 inline-flex items-center text-xs font-medium text-neutral-500 hover:text-neutral-900 transition-colors"
+              >
+                Open in Google Drive →
+              </a>
             )}
           </figure>
         ))}
@@ -103,21 +119,36 @@ function EmbedBlock({ project, embedHeight }) {
     const containerStyle = portrait
       ? { height: `${height}px` }
       : { aspectRatio: '16/9' }
+    const isDrive = embed?.includes('drive.google.com')
 
     return (
-      <div
-        className="mb-6 rounded-2xl overflow-hidden border border-neutral-200 bg-black"
-        style={containerStyle}
-      >
-        <iframe
-          src={embed}
-          width="100%"
-          height="100%"
-          allow="autoplay; fullscreen"
-          title={title}
-          allowFullScreen
-          style={{ border: 'none', display: 'block' }}
-        />
+      <div className="mb-6">
+        <div
+          className="rounded-2xl overflow-hidden border border-neutral-200 bg-black"
+          style={containerStyle}
+        >
+          <iframe
+            src={embed}
+            width="100%"
+            height="100%"
+            loading="lazy"
+            allow="autoplay; fullscreen"
+            title={title}
+            allowFullScreen
+            style={{ border: 'none', display: 'block' }}
+          />
+        </div>
+        {isDrive && link && (
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={e => e.stopPropagation()}
+            className="mt-3 flex items-center justify-center w-full py-2.5 rounded-xl border border-neutral-300 text-xs font-medium text-neutral-600 hover:border-neutral-900 hover:text-neutral-900 transition-all"
+          >
+            Video not loading? Open in Google Drive →
+          </a>
+        )}
       </div>
     )
   }

@@ -1,7 +1,7 @@
 export const trainingSlides = [
   {
     id: 'ai-3d-ar-group',
-    src: '/training/training-1.JPG',
+    src: '/training/training-1.jpg',
     format: 'Onsite Workshop',
     title: 'AI 3D Generator & AR Interactive Media Workshop',
     caption:
@@ -11,7 +11,7 @@ export const trainingSlides = [
   },
   {
     id: 'live-platform-demo',
-    src: '/training/training-3.JPG',
+    src: '/training/training-3.jpg',
     format: 'Onsite Workshop',
     title: 'Live Platform Demonstration',
     caption:
@@ -21,7 +21,7 @@ export const trainingSlides = [
   },
   {
     id: 'hands-on-mentoring',
-    src: '/training/training-2.JPG',
+    src: '/training/training-2.jpg',
     format: 'Hands-On Coaching',
     title: 'Direct Practice Mentoring',
     caption:
@@ -31,7 +31,7 @@ export const trainingSlides = [
   },
   {
     id: 'one-on-one-guidance',
-    src: '/training/training-4.JPG',
+    src: '/training/training-4.jpg',
     format: 'Hands-On Coaching',
     title: 'One-on-One Technical Support',
     caption:
@@ -99,7 +99,7 @@ export const trainingResources = [
     title: 'Making a Simple Game with Assemblr',
     desc: 'Full-day workshop guide teaching learners to design and code a 3D game — covering storyboarding, scene setup, text types, Visual Coding blocks (Event, Motion, States, and Condition), playtesting, pitching, and comprehension checks.',
     tools: 'Assemblr EDU · Visual Coding',
-    link: '/training/resources/Making%20a%20Simple%20Game%20with%20Assemblr.pdf',
+    link: '/training/resources/Making%20a%20Simple%20Game%20with%20Assemblr_compressed.pdf',
   },
   {
     id: '3d-character-ar-card',
@@ -107,7 +107,7 @@ export const trainingResources = [
     title: 'Creating 3D Characters & AR Cards',
     desc: 'Elementary workshop handout guiding students from hand-drawn sketches to animated 3D characters, keyboard-controlled Visual Coding movement, project publishing, custom QR AR marker cards, and reflection prompts.',
     tools: 'Assemblr EDU · AR Marker',
-    link: '/training/resources/SD%20-%20Handout%20Kartu.pdf',
+    link: '/training/resources/SD%20-%20Handout%20Kartu_compressed.pdf',
   },
   {
     id: 'young-creators-lk1',
@@ -115,6 +115,6 @@ export const trainingResources = [
     title: 'Assemblr Young Creators — Game Planning Worksheet (LK1)',
     desc: 'Two-day bootcamp group worksheet for planning 3D adventure games: choosing gameplay ideas, assigning roles (Time Keeper, Bug Checker, Story Checker), designing interactions, mapping gameplay flow, and crafting the story and title.',
     tools: 'Assemblr EDU Bootcamp',
-    link: '/training/resources/SD%20-%20LK1%20Diskusi%20%26%20Perencanaan%20Game.pdf',
+    link: '/training/resources/SD%20-%20LK1%20Diskusi%20%26%20Perencanaan%20Game_compressed.pdf',
   },
 ]
