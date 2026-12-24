@@ -1,6 +1,7 @@
 import { Link } from 'wouter'
 import FadeIn from '../components/FadeIn'
 import ProjectCard from '../components/ProjectCard'
+import TrainingProgram from '../components/TrainingProgram'
 import { categories, getFeaturedProjects } from '../data/projects'
 
 const categoryNumbers = {
@@ -22,6 +23,10 @@ const skills = [
   'SCORM Development',
   'Creative Content',
   'AI Content Generation',
+  'Training Program Development',
+  'Workshop Facilitation',
+  'Learning & Development (L&D)',
+  'End-to-End Training Delivery',
 ]
 
 const workExperience = [
@@ -72,14 +77,14 @@ export default function Home() {
         />
         <div style={{ animation: 'heroFadeIn 1s ease forwards' }}>
           <p className="tracking-[0.35em] text-xs uppercase text-neutral-400 mb-6 font-medium">
-            Portfolio — Instructional Designer
+            Portfolio — Learning & Development
           </p>
           <h1 className="text-6xl md:text-8xl font-semibold leading-[1.02] tracking-tight max-w-4xl text-neutral-900">
             Dhenisha<br />
             <span className="text-neutral-400">Agustine Fadilla</span>
           </h1>
           <p className="mt-8 text-neutral-500 text-base md:text-lg max-w-xl leading-relaxed mx-auto">
-            Instructional designer and e-learning content developer with experience in creating interactive learning media, digital training materials, and creative educational experiences.
+            Learning & development practitioner focused on building structured training programs, digital learning solutions, and engaging learner experiences.
           </p>
           <div className="mt-10 flex gap-3 flex-wrap justify-center">
             <a
@@ -118,12 +123,10 @@ export default function Home() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <p className="text-neutral-500 leading-relaxed text-base mt-2">
-              Instructional designer with 3+ years of experience in educational content development, e-learning, multimedia production, and social media creative projects across various digital platforms. Skilled in developing interactive learning media, curriculum-based educational content, and engaging digital learning experiences that support effective knowledge delivery and learner engagement.
+              Learning & development practitioner with 3+ years of experience designing and delivering end-to-end training programs, e-learning solutions, and educational multimedia across digital platforms. Experienced in developing structured training materials, interactive learning media, and practical facilitation workflows that support effective knowledge transfer and learner engagement.
             </p>
             <p className="text-neutral-500 leading-relaxed text-base mt-4">
-              Certified by BNSP in "Develop Learning Media," with strong expertise in
-              instructional design, curriculum-based learning development, and interactive
-              digital media.
+              Certified by BNSP in "Develop Learning Media," combining instructional design, curriculum-aligned training development, and hands-on workshop facilitation for both educational and organizational settings.
             </p>
             <div className="mt-8 flex flex-wrap gap-y-5 gap-x-6">
               <div>
@@ -209,8 +212,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TRAINING PROGRAM */}
+      <TrainingProgram />
+
       {/* WORK EXPERIENCE */}
-      <section id="experience" className="px-6 md:px-20 py-28">
+      <section id="experience" className="px-6 md:px-20 py-28 bg-white">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
             <p className="uppercase tracking-[0.25em] text-xs text-neutral-400 mb-4 font-medium">Work Experience</p>
@@ -241,7 +247,7 @@ export default function Home() {
       </section>
 
       {/* EDUCATION */}
-      <section id="education" className="px-6 md:px-20 py-28 bg-white">
+      <section id="education" className="px-6 md:px-20 py-28 bg-[#f7f5f2]">
         <div className="max-w-5xl mx-auto">
           <FadeIn>
             <p className="uppercase tracking-[0.25em] text-xs text-neutral-400 mb-4 font-medium">Education</p>
@@ -272,7 +278,7 @@ export default function Home() {
       </section>
 
       {/* SKILLS */}
-      <section className="px-6 md:px-20 py-28">
+      <section className="px-6 md:px-20 py-28 bg-white">
         <div className="max-w-6xl mx-auto">
           <FadeIn>
             <p className="uppercase tracking-[0.25em] text-xs text-neutral-400 mb-4 font-medium">Skills</p>
@@ -300,12 +306,12 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="px-6 md:px-20 py-36 text-center bg-white">
+      <section id="contact" className="px-6 md:px-20 py-36 text-center bg-[#f7f5f2]">
         <FadeIn>
           <p className="uppercase tracking-[0.25em] text-xs text-neutral-400 mb-5 font-medium">Contact</p>
           <h2 className="text-4xl md:text-6xl font-semibold leading-[1.05] tracking-tight max-w-3xl mx-auto text-neutral-900">
             Let's create meaningful<br />
-            <span className="text-neutral-400">digital experiences</span><br />
+            <span className="text-neutral-400">learning experiences</span><br />
             together.
           </h2>
           <div className="mt-12 flex flex-wrap gap-3 justify-center">
@@ -330,10 +336,10 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="px-6 md:px-20 py-8 border-t border-neutral-100">
+      <footer className="px-6 md:px-20 py-8 border-t border-neutral-100 bg-white">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <span className="text-xs text-neutral-400">© 2026 Dhenisha Agustine Fadilla</span>
-          <span className="text-xs text-neutral-300">Instructional Designer</span>
+          <span className="text-xs text-neutral-300">Learning & Development</span>
         </div>
       </footer>
 

@@ -8,7 +8,7 @@ import {
   categories,
 } from '../data/projects'
 
-function SubCategorySection({ subCat, projects, catSlug }) {
+function SubCategorySection({ subCat, projects }) {
   const items = projects.filter(p => p.subcategory === subCat.id)
   if (items.length === 0) return null
   const single = subCat.singleColumn || items.length === 1
@@ -124,7 +124,6 @@ export default function ProjectsPage({ params }) {
                   key={subCat.id}
                   subCat={subCat}
                   projects={projects}
-                  catSlug={slug}
                 />
               ))}
               {/* Flat items that don't have a subcategory */}
@@ -168,7 +167,7 @@ export default function ProjectsPage({ params }) {
       <footer className="px-6 md:px-20 py-8 border-t border-neutral-100">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="text-xs text-neutral-400 hover:text-neutral-900 transition-colors">Dhenisha Agustine Fadilla</Link>
-          <span className="text-xs text-neutral-300">Instructional Designer</span>
+          <span className="text-xs text-neutral-300">Learning & Development</span>
         </div>
       </footer>
     </div>
