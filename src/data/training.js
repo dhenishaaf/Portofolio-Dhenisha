@@ -91,6 +91,7 @@ export const trainingResources = [
     title: 'Interactive Learning Media & Quizzes with Assemblr EDU',
     desc: 'Teacher training deck covering visual learning, step-by-step 3D/AR project creation (Fiber Optic case study), annotations, Visual Coding voice narration, multiple-choice quiz templates, publishing, and Canva integration.',
     tools: 'Assemblr EDU · Canva',
+    thumbnail: '/training/resources/thumbs/thumb-deck.jpg',
     link: '/training/resources/Assemblr%20EDU%20-%20Pelatihan%20Pengembangan%20Media%20Pembelajaran%20dan%20Kuis%20Interaktif_compressed.pdf',
   },
   {
@@ -99,6 +100,7 @@ export const trainingResources = [
     title: 'Making a Simple Game with Assemblr',
     desc: 'Full-day workshop guide teaching learners to design and code a 3D game — covering storyboarding, scene setup, text types, Visual Coding blocks (Event, Motion, States, and Condition), playtesting, pitching, and comprehension checks.',
     tools: 'Assemblr EDU · Visual Coding',
+    thumbnail: '/training/resources/thumbs/thumb-game.jpg',
     link: '/training/resources/Making%20a%20Simple%20Game%20with%20Assemblr_compressed.pdf',
   },
   {
@@ -107,6 +109,7 @@ export const trainingResources = [
     title: 'Creating 3D Characters & AR Cards',
     desc: 'Elementary workshop handout guiding students from hand-drawn sketches to animated 3D characters, keyboard-controlled Visual Coding movement, project publishing, custom QR AR marker cards, and reflection prompts.',
     tools: 'Assemblr EDU · AR Marker',
+    thumbnail: '/training/resources/thumbs/thumb-kartu.jpg',
     link: '/training/resources/SD%20-%20Handout%20Kartu_compressed.pdf',
   },
   {
@@ -115,6 +118,7 @@ export const trainingResources = [
     title: 'Assemblr Young Creators — Game Planning Worksheet (LK1)',
     desc: 'Two-day bootcamp group worksheet for planning 3D adventure games: choosing gameplay ideas, assigning roles (Time Keeper, Bug Checker, Story Checker), designing interactions, mapping gameplay flow, and crafting the story and title.',
     tools: 'Assemblr EDU Bootcamp',
+    thumbnail: '/training/resources/thumbs/thumb-lk1.jpg',
     link: '/training/resources/SD%20-%20LK1%20Diskusi%20%26%20Perencanaan%20Game_compressed.pdf',
   },
 ]

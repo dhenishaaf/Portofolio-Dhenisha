@@ -278,7 +278,7 @@ export default function TrainingProgram() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-6">
               {trainingResources.map((resource) => (
                 <a
                   key={resource.id}
@@ -286,25 +286,38 @@ export default function TrainingProgram() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`training-resource-${resource.id}`}
-                  className="bg-white rounded-3xl p-7 border border-neutral-200/80 hover:border-neutral-400 transition-all group flex flex-col justify-between"
+                  className="bg-white rounded-3xl overflow-hidden border border-neutral-200/80 hover:border-neutral-400 hover:-translate-y-0.5 transition-all group flex flex-col"
                   style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}
                 >
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-neutral-400 font-medium mb-3">
-                      {resource.type}
-                    </p>
-                    <h4 className="text-lg font-semibold text-neutral-900 group-hover:text-black mb-2 leading-snug">
-                      {resource.title}
-                    </h4>
-                    <p className="text-sm text-neutral-500 leading-relaxed mb-6">
-                      {resource.desc}
-                    </p>
-                  </div>
-                  <div className="border-t border-neutral-100 pt-4 flex items-center justify-between text-xs text-neutral-400">
-                    <span>{resource.tools}</span>
-                    <span className="text-neutral-700 font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                      Open PDF →
-                    </span>
+                  {resource.thumbnail && (
+                    <div className="bg-[#f2f0ec] p-5 flex items-center justify-center border-b border-neutral-100 aspect-[16/10] overflow-hidden">
+                      <img
+                        src={resource.thumbnail}
+                        alt={`Page 1 preview of ${resource.title}`}
+                        loading="lazy"
+                        draggable={false}
+                        className="max-w-full max-h-full w-auto h-auto rounded-lg shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <div className="p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.2em] text-neutral-400 font-medium mb-3">
+                        {resource.type}
+                      </p>
+                      <h4 className="text-lg font-semibold text-neutral-900 group-hover:text-black mb-2 leading-snug">
+                        {resource.title}
+                      </h4>
+                      <p className="text-sm text-neutral-500 leading-relaxed mb-6">
+                        {resource.desc}
+                      </p>
+                    </div>
+                    <div className="border-t border-neutral-100 pt-4 flex items-center justify-between text-xs text-neutral-400">
+                      <span>{resource.tools}</span>
+                      <span className="text-neutral-700 font-medium group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                        Open PDF →
+                      </span>
+                    </div>
                   </div>
                 </a>
               ))}
