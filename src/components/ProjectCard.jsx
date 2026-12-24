@@ -53,7 +53,11 @@ function EmbedBlock({ project, embedHeight }) {
           <figure key={video.embed} className="m-0">
             <div
               className="rounded-2xl overflow-hidden border border-neutral-200 bg-black"
-              style={{ aspectRatio: '16/9' }}
+              style={
+                video.portrait
+                  ? { aspectRatio: '9/16', maxHeight: '480px', margin: '0 auto' }
+                  : { aspectRatio: '16/9' }
+              }
             >
               <iframe
                 src={video.embed}
@@ -68,17 +72,6 @@ function EmbedBlock({ project, embedHeight }) {
             </div>
             {video.title && (
               <figcaption className="mt-2 text-xs text-neutral-500 leading-snug">{video.title}</figcaption>
-            )}
-            {video.embed?.includes('drive.google.com') && (
-              <a
-                href={video.embed.replace('/preview', '/view')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={e => e.stopPropagation()}
-                className="mt-2 inline-flex items-center text-xs font-medium text-neutral-500 hover:text-neutral-900 transition-colors"
-              >
-                Open in Google Drive →
-              </a>
             )}
           </figure>
         ))}
@@ -119,36 +112,22 @@ function EmbedBlock({ project, embedHeight }) {
     const containerStyle = portrait
       ? { height: `${height}px` }
       : { aspectRatio: '16/9' }
-    const isDrive = embed?.includes('drive.google.com')
 
     return (
-      <div className="mb-6">
-        <div
-          className="rounded-2xl overflow-hidden border border-neutral-200 bg-black"
-          style={containerStyle}
-        >
-          <iframe
-            src={embed}
-            width="100%"
-            height="100%"
-            loading="lazy"
-            allow="autoplay; fullscreen"
-            title={title}
-            allowFullScreen
-            style={{ border: 'none', display: 'block' }}
-          />
-        </div>
-        {isDrive && link && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e => e.stopPropagation()}
-            className="mt-3 flex items-center justify-center w-full py-2.5 rounded-xl border border-neutral-300 text-xs font-medium text-neutral-600 hover:border-neutral-900 hover:text-neutral-900 transition-all"
-          >
-            Video not loading? Open in Google Drive →
-          </a>
-        )}
+      <div
+        className="mb-6 rounded-2xl overflow-hidden border border-neutral-200 bg-black"
+        style={containerStyle}
+      >
+        <iframe
+          src={embed}
+          width="100%"
+          height="100%"
+          loading="lazy"
+          allow="autoplay; fullscreen"
+          title={title}
+          allowFullScreen
+          style={{ border: 'none', display: 'block' }}
+        />
       </div>
     )
   }
